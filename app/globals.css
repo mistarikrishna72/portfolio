@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+html { scroll-behavior: smooth; }
+body { background: #000; color: #fff; overflow-x: hidden; }
+
+.glow {
+  background: linear-gradient(90deg, #fff, #a78bfa, #22d3ee, #fff);
+  background-size: 300% 100%;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px #7c6cff80);
+  animation: shimmer 8s linear infinite;
+}
+@keyframes shimmer { to { background-position: -300% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation: none; }
+}
+
+@keyframes hide { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a, button { transition: color .2s, background-color .2s, scale .15s; }
+
+details { interpolate-size: allow-keywords; }
+details::details-content {
+  height: 0;
+  overflow: hidden;
+  transition: height .35s ease, content-visibility .35s allow-discrete;
+}
+details[open]::details-content { height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  details::details-content, a, button { transition: none; }
+}
